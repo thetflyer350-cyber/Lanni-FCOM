@@ -1,26 +1,83 @@
-PERSONAL AVIATION LEARNING WORKSPACE
-Lanni FCOM
-A320-200 CEO · CFM56 · Ground school and simulator preparation
-Study-use notice: This app is for learning and revision only. It is not an approved flight manual, checklist, QRH, or operational procedure. For aircraft operation, use your operator’s current approved documentation and instructor guidance.
-Home
-Lessons
-Study checklist
-Quiz
-My notes
-YOUR COURSE
-12 weeks
-Build knowledge progressively, from fundamentals to simulator preparation.
-AIRCRAFT FOCUS
-A320 CEO
-CFM56 engine family. Confirm exact aircraft configuration with your training material.
-LESSON LIBRARY
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><title>Lanni FCOM — A320 Study</title>
+2
+<style>
+3
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#192840;--ink:#edf4ff;--muted:#9fb0c8;--line:#2b3c56;--accent:#69d6c4;--gold:#ffc86b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}header{padding:25px 18px 20px;background:linear-gradient(135deg,#13243c,#102b38);border-bottom:1px solid var(--line)}.wrap{max-width:920px;margin:auto;padding:0 15px}h1{font-size:26px;margin:0 0 5px}h2{font-size:21px;margin:0 0 10px}h3{font-size:17px;margin:0 0 7px}.sub,.muted{color:var(--muted)}.pill{display:inline-block;border:1px solid #426274;border-radius:99px;padding:3px 9px;font-size:12px;color:var(--accent);margin:8px 5px 0 0}.bar{height:8px;background:#25354c;border-radius:8px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:var(--accent);width:0}nav{display:flex;gap:8px;overflow:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:3}button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:10px 13px;font:inherit;cursor:pointer}button.active,button.primary{background:var(--accent);color:#09201f;border-color:var(--accent);font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}.topic{width:100%;text-align:left}.topic small{display:block;color:var(--muted);margin-top:4px}.tag{font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.08em}.lesson{white-space:normal}.lesson ul{padding-left:22px}.lesson li{margin:7px 0}.callout{border-left:3px solid var(--gold);padding:9px 12px;background:#252b35;border-radius:7px;color:#f6e6c9;margin:12px 0}.search{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hidden{display:none}.choice{display:block;width:100%;text-align:left;margin:8px 0}.correct{border-color:#61d6a4}.wrong{border-color:#ff8c8c}.foot{font-size:12px;color:var(--muted);padding:25px 0 45px}a{color:var(--accent)}
+4
+</style></head><body>
+5
+<header><div class="wrap"><div class="tag">Free A320 learning companion</div><h1>Lanni FCOM</h1><div class="sub">A320-200 CEO · CFM56 · Systems study from the fundamentals</div><span class="pill">Study lessons</span><span class="pill">Flashcards</span><span class="pill">Knowledge checks</span><div class="bar"><span id="progress" style="width: 0%;"></span></div><small id="progressText" class="sub">0 of 15 topics completed</small></div></header>
+6
+<main class="wrap"><nav><button class="active" data-view="home">Home</button><button data-view="study" class="">Study topics</button><button data-view="cards" class="">Flashcards</button><button data-view="quiz" class="">Quiz</button><button data-view="plan" class="">Study plan</button></nav>
+7
+<section id="home" class=""><div class="card"><h2>Welcome to your A320 study desk</h2><p>Learn the aircraft in a structured order: aircraft overview, cockpit, systems, engines, normal operations, then limitations and scenario-based understanding.</p><div class="callout">Training aid only. Use the current, aircraft-specific FCOM, QRH, SOPs and instructor guidance for operational decisions. This app is not an approved checklist or substitute for training.</div><div class="row"><button class="primary" onclick="show('study')">Start learning</button><button onclick="show('quiz')">Test my knowledge</button></div></div><div class="grid" id="homeTopics"><button class="topic" onclick="show('study');openLesson(0)"><b>Aircraft general</b><small>Basic configuration and aircraft architecture</small></button><button class="topic" onclick="show('study');openLesson(1)"><b>Cockpit familiarization</b><small>Flight deck layout and displays</small></button><button class="topic" onclick="show('study');openLesson(2)"><b>Airframe and doors</b><small>Fuselage, wings, tail and access</small></button><button class="topic" onclick="show('study');openLesson(3)"><b>Flight controls</b><small>Fly-by-wire and control surfaces</small></button><button class="topic" onclick="show('study');openLesson(4)"><b>Hydraulic system</b><small>Green, blue and yellow systems</small></button><button class="topic" onclick="show('study');openLesson(5)"><b>Fuel system</b><small>Storage, feed and engine supply</small></button></div></section>
+8
+<section id="study" class="hidden"><input id="search" class="search" placeholder="Search topics, e.g. PTU, fuel pumps, FADEC…"><div id="topicList" class="grid"><button class="topic"><b>Aircraft general</b><small>Basic configuration and aircraft architecture</small></button><button class="topic"><b>Cockpit familiarization</b><small>Flight deck layout and displays</small></button><button class="topic"><b>Airframe and doors</b><small>Fuselage, wings, tail and access</small></button><button class="topic"><b>Flight controls</b><small>Fly-by-wire and control surfaces</small></button><button class="topic"><b>Hydraulic system</b><small>Green, blue and yellow systems</small></button><button class="topic"><b>Fuel system</b><small>Storage, feed and engine supply</small></button><button class="topic"><b>Electrical system</b><small>AC and DC generation and distribution</small></button><button class="topic"><b>Engines — CFM56</b><small>Turbofan fundamentals and control</small></button><button class="topic"><b>Pneumatic system</b><small>Bleed air sources and distribution</small></button><button class="topic"><b>Air conditioning</b><small>Conditioned air and cabin temperature</small></button><button class="topic"><b>Pressurization</b><small>Cabin altitude and outflow control</small></button><button class="topic"><b>Fire protection</b><small>Detection and extinguishing architecture</small></button><button class="topic"><b>Landing gear and brakes</b><small>Extension, retraction and stopping</small></button><button class="topic"><b>Flight instruments and navigation</b><small>PFD, ND, sensors and references</small></button><button class="topic"><b>Autoflight and communications</b><small>Guidance, flight management and radios</small></button></div><div id="lesson" class="card hidden"></div></section>
+9
+<section id="cards" class="hidden"><div class="card"><div class="tag">Flashcard <span id="cardNo">1 / 6</span></div><h2 id="cardQ">What are the three A320 hydraulic systems?</h2><p id="cardA" class="hidden">Green, blue and yellow. Each is a separate system with its own reservoir.</p><div class="row"><button class="primary" id="flip">Show answer</button><button id="nextCard">Next card</button></div></div></section>
 10
-Core introductory study modules are available in this offline page.
-Continue studying
-Start with Lesson 1: A320 familiarization. Mark each topic complete in the study checklist as you progress.
-Open lessons
-Course progress
-0%
-
-0 of 10 study topics completed
-Lanni FCOM Study App · Offline single-file edition
+<section id="quiz" class="hidden"><div class="card"><div class="tag">Knowledge check</div><h2 id="question">1. Which three colors identify the A320 hydraulic systems?</h2><div id="answers"><button class="choice">A. Red, green, blue</button><button class="choice">B. Green, blue, yellow</button><button class="choice">C. Green, red, yellow</button></div><p id="feedback" class="muted"></p><button class="primary" id="nextQ">Next question</button><p id="score" class="muted"></p></div></section>
+11
+<section id="plan" class="hidden"><div class="card"><h2>Suggested 4-week foundation plan</h2><p class="muted">Aim for 30–45 minutes per session. Mark each topic complete as you study.</p><ol><li><b>Week 1:</b> Aircraft general, cockpit, airframe, flight controls.</li><li><b>Week 2:</b> Hydraulics, electrical, fuel, engines.</li><li><b>Week 3:</b> Pneumatics, air conditioning, pressurization, fire protection, landing gear.</li><li><b>Week 4:</b> Flight instruments, autoflight, communications, limitations, review and quizzes.</li></ol><p>Suggested routine: read the lesson, explain it aloud without looking, draw the system from memory, then answer the quiz.</p><button class="primary" onclick="show('study')">Open lessons</button></div></section>
+12
+<div class="foot">Lanni FCOM · Personal study project · Works offline after the file is saved on your device. Progress is stored in this browser on this device.</div></main>
+13
+<script>
+14
+const topics=[
+15
+['Aircraft general','Basic configuration and aircraft architecture','The A320 is a twin-engine, narrow-body transport aircraft with a fly-by-wire flight-control architecture. Study the airframe zones, principal dimensions from your aircraft data, doors, exits, landing gear arrangement and major system locations. Do not assume every A320 has identical equipment: engine type, modification status and operator options matter.',['What does CEO mean?','A320 family variants','Aircraft stations and zones']],
+16
+['Cockpit familiarization','Flight deck layout and displays','Learn the overhead panel, glareshield, instrument panel, pedestal and side consoles. Identify the captain and first-officer sides, primary flight displays, navigation displays, ECAM, FCU, MCDU, thrust levers, sidesticks and rudder pedals. Learn the difference between controls, indications and system pages.',['PFD and ND','ECAM upper and lower displays','FCU and MCDU']],
+17
+['Airframe and doors','Fuselage, wings, tail and access','Study the fuselage, pressurized cabin, wing structure, leading and trailing edges, empennage, flight-control surfaces, passenger and service doors, cargo doors and emergency exits. Relate each component to its purpose and inspection considerations.',['Primary structure','Doors and exits','Wing high-lift devices']],
+18
+['Flight controls','Fly-by-wire and control surfaces','Pilot sidestick inputs are interpreted by flight-control computers. The system commands hydraulic actuators while applying flight-control laws and protections. Study ailerons, elevators, rudder, spoilers, flaps and slats, trim functions, normal/direct/alternate law concepts and degraded modes using the aircraft-specific FCOM.',['ELAC, SEC and FAC roles','Control laws overview','High-lift system']],
+19
+['Hydraulic system','Green, blue and yellow systems','The aircraft has three separate hydraulic systems: green, blue and yellow. Each has its own reservoir; fluid is not transferred between systems. Normal pressure is 3,000 PSI. Green is normally pressurized by an engine 1-driven pump; yellow by an engine 2-driven pump; blue by an electric pump and can be pressurized by the RAT in an emergency. The yellow system also has an electric pump and a hand pump for ground functions. The bidirectional PTU transfers power between green and yellow when their pressure difference exceeds 500 PSI; it does not transfer fluid.',['System separation','EDP and electric pumps','PTU versus fluid transfer','RAT function']],
+20
+['Fuel system','Storage, feed and engine supply','The fuel system stores fuel in wing tanks and, where installed, a center tank. Pumps supply fuel to the engines; valves manage isolation and crossfeed according to system logic. For the CFM56, fuel passes through low-pressure pumping and a fuel/oil heat exchanger before the high-pressure pump and HMU. The FADEC commands metered fuel flow. Study tank quantity indication, refuel/defuel, venting, transfer logic and applicable limitations from your FCOM.',['Tank arrangement','Pumps and crossfeed','Fuel temperature and quantity','CFM56 fuel path']],
+21
+['Electrical system','AC and DC generation and distribution','Study engine-driven generators, APU generator, external power, batteries, transformer rectifiers, AC and DC buses, emergency electrical configuration and load shedding. Trace how electrical power is generated, converted, distributed and monitored. Exact bus logic and limits must be learned from the applicable aircraft standard.',['AC generation','DC generation','Emergency configuration']],
+22
+['Engines — CFM56','Turbofan fundamentals and control','Review the fan, compressors, combustor, turbines, accessory gearbox, N1 and N2 indications, engine start, ignition, lubrication, thrust control and reverser. The FADEC controls engine operation and fuel metering through the HMU. Understand what each parameter indicates; use the engine manual and FCOM for limits and procedures.',['N1 and N2','FADEC and HMU','Engine start overview','Oil and vibration']],
+23
+['Pneumatic system','Bleed air sources and distribution','Study engine bleed air, APU bleed, crossbleed supply, pressure regulation, precooler, leak detection and the users of pneumatic air. Understand how bleed air supports air conditioning, pressurization, engine starting and other aircraft functions. Configuration and limitations are aircraft-specific.',['Engine bleed','APU bleed','Crossbleed and leak detection']],
+24
+['Air conditioning','Conditioned air and cabin temperature','Air from the pneumatic system is processed by air-conditioning packs. Study pack flow, mixing unit, cockpit and cabin temperature control, recirculation fans, ventilation and cargo compartment conditioning. Learn the indications on the ECAM air-conditioning page.',['Air cycle machine concept','Pack flow','Temperature zones']],
+25
+['Pressurization','Cabin altitude and outflow control','The pressurization system controls cabin pressure by regulating air outflow. Study cabin altitude, differential pressure, rate of climb/descent, outflow valve control, automatic and manual modes, safety valves and warning logic. Know the difference between aircraft altitude and cabin altitude.',['Outflow valve','Cabin altitude','Differential pressure']],
+26
+['Fire protection','Detection and extinguishing architecture','Study engine, APU and cargo fire detection and extinguishing architecture, warning indications, agent discharge concepts and system monitoring. Learn the approved memory items and checklists only from the current operator QRH/FCOM with an instructor.',['Detection loops','Fire bottle indications','Cargo fire protection']],
+27
+['Landing gear and brakes','Extension, retraction and stopping','Study the nose and main landing gear, doors, retraction/extension sequence, normal and alternate extension concepts, steering, wheel brakes, antiskid, autobrake and parking brake. Understand how hydraulic and electrical systems support these functions.',['Gear indication','Brake and antiskid','Nosewheel steering']],
+28
+['Flight instruments and navigation','PFD, ND, sensors and references','Study air data and inertial references, pitot-static sources, angle of attack, radio navigation, GNSS, flight director guidance, barometric settings and navigation display modes. Cross-check source selection and failure indications in the aircraft documentation.',['ADR and IR concepts','Baro reference','Navigation display']],
+29
+['Autoflight and communications','Guidance, flight management and radios','Study autopilot, flight director, autothrust, FCU selections, MCDU flight plan functions, managed versus selected guidance, radio management and audio control. Build a clear mental model of what the pilot selects, what the computers calculate and what the aircraft actually does.',['AP and FD','A/THR','Managed and selected modes','FMGS basics']]
+30
+];
+31
+let done=JSON.parse(localStorage.getItem('lanniDone')||'[]');let idx=0,ci=0,qi=0,points=0,answered=false;
+32
+const flash=[['What are the three A320 hydraulic systems?','Green, blue and yellow. Each is a separate system with its own reservoir.'],['Does the PTU transfer hydraulic fluid?','No. It transfers mechanical power between the green and yellow systems; fluid remains separate.'],['What is normal hydraulic pressure?','3,000 PSI. RAT-powered blue system pressure is a different operating condition; consult the FCOM.'],['What does FADEC do?','It electronically controls engine operation, including fuel metering and engine parameter limits.'],['What is the purpose of the fuel/oil heat exchanger?','It transfers heat between fuel and engine oil as part of engine thermal management.'],['What controls cabin pressure?','The pressurization system regulates the outflow of conditioned air, primarily through the outflow valve.']];
+33
+const qs=[['Which three colors identify the A320 hydraulic systems?',['Red, green, blue','Green, blue, yellow','Green, red, yellow'],1,'The three systems are green, blue and yellow.'],['What does the PTU transfer between green and yellow?',['Hydraulic fluid','Electrical power','Mechanical power'],2,'The PTU transfers power, not hydraulic fluid.'],['What is the normal hydraulic system pressure?',['1,500 PSI','2,000 PSI','3,000 PSI'],2,'The FCOM general description gives 3,000 PSI normal pressure.'],['Which engine drives the green hydraulic pump?',['Engine 1','Engine 2','Both engines'],0,'The green system has an engine 1-driven pump.'],['What controls CFM56 fuel metering?',['FADEC through the HMU','The PTU','The outflow valve'],0,'The FADEC controls the HMU and fuel metering.'],['What primarily regulates cabin pressure?',['Fuel crossfeed valve','Outflow valve','RAT'],1,'The outflow valve regulates air leaving the pressurized fuselage.']];
+34
+function show(v){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(v).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='study')renderTopics();}
+35
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.view));function update(){document.getElementById('progress').style.width=(done.length/topics.length*100)+'%';document.getElementById('progressText').textContent=done.length+' of '+topics.length+' topics completed';}
+36
+function renderTopics(filter=''){let list=document.getElementById('topicList');list.innerHTML='';topics.forEach((t,i)=>{if(!(t.join(' ').toLowerCase().includes(filter.toLowerCase())))return;let b=document.createElement('button');b.className='topic';b.innerHTML=`<b>${done.includes(i)?'✓ ':''}${t[0]}</b><small>${t[1]}</small>`;b.onclick=()=>openLesson(i);list.append(b);});}
+37
+function openLesson(i){let t=topics[i],el=document.getElementById('lesson');el.classList.remove('hidden');el.innerHTML=`<div class="tag">Lesson ${i+1} of ${topics.length}</div><h2>${t[0]}</h2><p>${t[2]}</p><h3>Study points</h3><ul>${t[3].map(x=>'<li>'+x+'</li>').join('')}</ul><div class="callout">Study technique: explain the system aloud, sketch its components, then verify your explanation against the applicable FCOM.</div><button class="primary" id="mark">${done.includes(i)?'Mark as not complete':'Mark topic complete'}</button>`;document.getElementById('mark').onclick=()=>{done=done.includes(i)?done.filter(x=>x!==i):[...done,i];localStorage.setItem('lanniDone',JSON.stringify(done));update();renderTopics(document.getElementById('search').value);openLesson(i);};}
+38
+document.getElementById('search').oninput=e=>renderTopics(e.target.value);document.getElementById('homeTopics').innerHTML=topics.slice(0,6).map((t,i)=>`<button class="topic" onclick="show('study');openLesson(${i})"><b>${t[0]}</b><small>${t[1]}</small></button>`).join('');
+39
+function flashShow(){document.getElementById('cardNo').textContent=(ci+1)+' / '+flash.length;document.getElementById('cardQ').textContent=flash[ci][0];document.getElementById('cardA').textContent=flash[ci][1];document.getElementById('cardA').classList.add('hidden');document.getElementById('flip').textContent='Show answer';}document.getElementById('flip').onclick=()=>{let a=document.getElementById('cardA');a.classList.toggle('hidden');document.getElementById('flip').textContent=a.classList.contains('hidden')?'Show answer':'Hide answer';};document.getElementById('nextCard').onclick=()=>{ci=(ci+1)%flash.length;flashShow();};
+40
+function quizShow(){let q=qs[qi%qs.length];answered=false;document.getElementById('question').textContent=(qi+1)+'. '+q[0];document.getElementById('feedback').textContent='';document.getElementById('answers').innerHTML='';q[1].forEach((a,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>{if(answered)return;answered=true;let ok=i===q[2];if(ok)points++;b.classList.add(ok?'correct':'wrong');document.getElementById('feedback').textContent=(ok?'Correct. ':'Not quite. ')+q[3];document.getElementById('score').textContent='Score: '+points+' / '+(qi+1);};document.getElementById('answers').append(b);});}document.getElementById('nextQ').onclick=()=>{qi++;quizShow();};flashShow();quizShow();update();renderTopics();
+41
+</script>
+42
+</body></html>
